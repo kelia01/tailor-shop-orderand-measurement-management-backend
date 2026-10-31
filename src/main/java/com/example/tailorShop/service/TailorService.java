@@ -113,4 +113,8 @@ public class TailorService {
         return "Workstation changed successfully";
 
     }
+
+    public Long count(){
+        return tailorRepo.count();
+    }
 }

@@ -60,4 +60,8 @@ public class CustomerService {
     public List<Customer> findCustomersOfTailor(UUID tailorId){
         return customerRepo.findCustomersOfTailor(tailorId);
     }
+
+    public Long count(){
+        return customerRepo.count();
+    }
 }

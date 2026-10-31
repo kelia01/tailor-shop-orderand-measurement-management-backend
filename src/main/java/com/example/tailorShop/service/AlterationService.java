@@ -54,4 +54,8 @@ public class AlterationService {
         alterationRepo.deleteById(id);
         return "Alteration deleted successfully";
     }
+
+    public Long count(){
+        return alterationRepo.count();
+    }
 }

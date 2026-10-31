@@ -1,6 +1,8 @@
 package com.example.tailorShop.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.example.tailorShop.domain.OrderStatus;
@@ -119,5 +121,19 @@ public class TailoringOrderService {
         int count = tailoringOrderRepo.cancelOrdersForTailorOnDate(tailorId, date, OrderStatus.CANCELLED, OrderStatus.READY);
 
         return count + " tailoring orders cancelled";
+    }
+
+    public Long countByOrderDate(LocalDate date){
+        return tailoringOrderRepo.countByOrderDate(date);
+    }
+
+    public Long countByStatus(OrderStatus status){
+        return tailoringOrderRepo.countByStatus(status);
+    }
+
+    public Page<TailoringOrder> findPage(
+        Pageable pageable
+    ){
+        return tailoringOrderRepo.findAll(pageable);
     }
 }

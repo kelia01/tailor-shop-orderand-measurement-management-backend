@@ -135,7 +135,15 @@ public class TailoringOrderController {
     LocalDate orderDate = LocalDate.parse(date);
 
     return ResponseEntity.ok(
-            tailoringOrderServ.countCancelledOrdersOnDate(tailorId, orderDate));
+        tailoringOrderServ.countCancelledOrdersOnDate(tailorId, orderDate));
+    }
+
+    @GetMapping("/page")
+public ResponseEntity<?> findPage(
+        @org.springframework.data.web.PageableDefault(size = 5)
+        org.springframework.data.domain.Pageable pageable) {
+
+    return ResponseEntity.ok(tailoringOrderServ.findPage(pageable));
 }
 
 }

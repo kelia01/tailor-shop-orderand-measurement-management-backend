@@ -46,4 +46,8 @@ public interface TailoringOrderRepository extends JpaRepository<TailoringOrder, 
         @Param("newStatus") OrderStatus newStatus,
         @Param("excludedStatus") OrderStatus excludedStatus
     );
+
+    long countByStatus(OrderStatus status);
+
+    long countByOrderDate(LocalDate orderDate);
 }

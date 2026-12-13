@@ -18,6 +18,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+
 import com.example.tailorShop.domain.OrderStatus;
 import com.example.tailorShop.domain.TailoringOrder;
 import com.example.tailorShop.service.TailoringOrderService;
@@ -91,8 +95,8 @@ public class TailoringOrderController {
     }
 
     @GetMapping ("/by-status")
-    public ResponseEntity<?> findByOrderStatusOrderByOrderDateAsc(@RequestParam OrderStatus orderStatus){
-        List<TailoringOrder> result = tailoringOrderServ.findByOrderStatusOrderByOrderDateAsc(orderStatus);
+    public ResponseEntity<?> findByStatusOrderByOrderDateAsc(@RequestParam OrderStatus status){
+        List<TailoringOrder> result = tailoringOrderServ.findByStatusOrderByOrderDateAsc(status);
 
         return ResponseEntity.ok(result);
     }
@@ -138,13 +142,25 @@ public class TailoringOrderController {
         tailoringOrderServ.countCancelledOrdersOnDate(tailorId, orderDate));
     }
 
+    
     @GetMapping("/page")
-public ResponseEntity<?> findPage(
-        @org.springframework.data.web.PageableDefault(size = 5)
-        org.springframework.data.domain.Pageable pageable) {
+    public ResponseEntity<?> findPage(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "5") int size,
+        @RequestParam(defaultValue = "orderDate,desc") String sort) {
 
-    return ResponseEntity.ok(tailoringOrderServ.findPage(pageable));
-}
+        String[] sortParams = sort.split(",");
+
+        Sort.Direction direction =
+            Sort.Direction.fromString(sortParams[1]);
+
+        Sort sorting = Sort.by(direction, sortParams[0]);
+
+        Pageable pageable = PageRequest.of(page, size, sorting);
+
+        return ResponseEntity.ok(tailoringOrderServ.findPage(pageable));
+    }
+
 
 }
 

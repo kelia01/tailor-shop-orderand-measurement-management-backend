@@ -9,6 +9,7 @@ import com.example.tailorShop.domain.OrderStatus;
 import com.example.tailorShop.domain.TailoringOrder;
 import com.example.tailorShop.repository.AlterationRepository;
 import com.example.tailorShop.repository.TailoringOrderRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -80,18 +81,18 @@ public class TailoringOrderService {
         return "Tailoring order deleted successfully";
     }
 
-    public List<TailoringOrder> findByOrderStatusOrderByOrderDateAsc(OrderStatus orderStatus){
-        return tailoringOrderRepo.findByOrderStatusOrderByOrderDateAsc(orderStatus);
+    public List<TailoringOrder> findByStatusOrderByOrderDateAsc(OrderStatus status){
+        return tailoringOrderRepo.findByStatusOrderByOrderDateAsc(status);
     }
 
     public List<TailoringOrder> findByOrderDateBetween(LocalDate start, LocalDate end){
-        return tailoringOrderRepo.findByOrderDateBetween(start, end);
+        return tailoringOrderRepo.findByOrderDateBetweenOrderByOrderDateAsc(start, end);
     }
 
     public String updateOrderStatus(UUID orderId, OrderStatus newStatus){
         Optional<TailoringOrder> existing = tailoringOrderRepo.findById(orderId);
 
-        if(existing == null ){
+        if(existing.isEmpty()){
             return "The tailoring order with that id does not exist";
         }
 
@@ -104,7 +105,7 @@ public class TailoringOrderService {
         (newStatus == OrderStatus.READY || newStatus == OrderStatus.CANCELLED));
 
         if(!valid){
-            return "Cannot change status from" + current + "to" + newStatus;
+            return "Cannot change status from " + current + " to " + newStatus;
         }
 
         order.setStatus(newStatus);
@@ -117,6 +118,7 @@ public class TailoringOrderService {
         return tailoringOrderRepo.countOrdersByStatus();
     }
 
+    @Transactional
     public String countCancelledOrdersOnDate(UUID tailorId, LocalDate date){
         int count = tailoringOrderRepo.cancelOrdersForTailorOnDate(tailorId, date, OrderStatus.CANCELLED, OrderStatus.READY);
 

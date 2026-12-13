@@ -16,8 +16,8 @@ import com.example.tailorShop.domain.TailoringOrder;
 
 @Repository 
 public interface TailoringOrderRepository extends JpaRepository<TailoringOrder, UUID>{
-    List<TailoringOrder> findByOrderStatusOrderByOrderDateAsc(OrderStatus orderStatus);
-    List<TailoringOrder> findByOrderDateBetween(LocalDate start, LocalDate end);
+    List<TailoringOrder> findByStatusOrderByOrderDateAsc(OrderStatus status);
+    List<TailoringOrder> findByOrderDateBetweenOrderByOrderDateAsc(LocalDate start, LocalDate end);
 
     boolean existsByTailor_IdAndOrderDateAndStatusNot(
         UUID tailorId, LocalDate orderDate, OrderStatus status);
@@ -25,7 +25,7 @@ public interface TailoringOrderRepository extends JpaRepository<TailoringOrder, 
     @Query ("""
         SELECT o.status, COUNT(o)
         FROM TailoringOrder o
-        GROUP BY orderStatus
+        GROUP BY o.status
         """)
 
     List<Object[]> countOrdersByStatus();
@@ -34,8 +34,8 @@ public interface TailoringOrderRepository extends JpaRepository<TailoringOrder, 
     @Transactional 
     @Query ("""
         UPDATE TailoringOrder o 
-        SET o.orderStatus = :newStatus
-        WHERE o.tailorId = :tailorId
+        SET o.status = :newStatus
+        WHERE o.tailor.id = :tailorId
             AND o.orderDate = :date
             AND o.status <> :excludedStatus
         """)

@@ -61,7 +61,7 @@ public class TailorController {
         return ResponseEntity.ok(result);
     }
 
-    @PatchMapping ("/{tailorId}/garment-types/{garmentTypeId}")
+    @PutMapping ("/{tailorId}/garment-types/{garmentTypeId}")
     public ResponseEntity<?> addGarmentType( @PathVariable UUID tailorId,
         @PathVariable UUID garmentTypeId){
             String result = tailorServ.addGarmentType(tailorId, garmentTypeId);

@@ -21,7 +21,7 @@ public interface WorkstationRepository extends JpaRepository<Workstation, UUID> 
         WHERE NOT EXISTS(
          SELECT t FROM Tailor t 
          WHERE t.workstation = w
-        ) ORDERBY w.stationNumber ASC
+        ) ORDER BY w.stationNumber ASC
 
         """)
 

@@ -80,7 +80,7 @@ public class TailorService {
         if(exists == null ){
             return "The tailor with that id does not exist";
         }
-        if(existing == null ){
+        if(existing.isEmpty()){
             return "That garment type does not exist";
         }
         if(tailorRepo.existsByIdAndGarmentTypes_Id(tailorId, garmentTypeId)){

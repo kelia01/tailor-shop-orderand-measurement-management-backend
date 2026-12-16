@@ -36,7 +36,7 @@ public class TailorController {
             return ResponseEntity.ok(result);
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-            .body(result);
+                .body("The tailor with that id does not exist");
         }
     }
 
